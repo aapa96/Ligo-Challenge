@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ligo-cash-in-postgres
+    environment:
+      POSTGRES_USER: ligo
+      POSTGRES_PASSWORD: ligo_password
+      POSTGRES_DB: ligo_cash_in
+    ports:
+      - "5432:5432"
+    volumes:
+      - ligo-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ligo -d ligo_cash_in"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  postgres-test:
+    image: postgres:16-alpine
+    container_name: ligo-cash-in-postgres-test
+    environment:
+      POSTGRES_USER: ligo
+      POSTGRES_PASSWORD: ligo_password
+      POSTGRES_DB: ligo_cash_in_test
+    ports:
+      - "5433:5432"
+    volumes:
+      - ligo-postgres-test-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ligo -d ligo_cash_in_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  ligo-postgres-data:
+  ligo-postgres-test-data:
